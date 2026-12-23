@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كاشف أعطال المحركات بالصوت</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- شريط التنبيه العلوي -->
+        <div id="alertBanner" class="alert-banner normal">
+            الحالة: طبيعي (جاري المراقبة أو في وضع الاستعداد)
+        </div>
+
+        <header>
+            <h1>Motor Audio Anomaly</h1>
+            <p>اكتشاف أعطال المحركات الكهربائية عبر الصوت</p>
+        </header>
+
+        <!-- بطاقات الإحصائيات (مطابقة للصورة) -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="label">النتيجة (Score)</span>
+                <span id="scoreVal" class="value">0.00</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">الحد (Threshold)</span>
+                <span id="thrVal" class="value">2.50</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">نسبة الشذوذ</span>
+                <span id="ratioVal" class="value">0.0x</span>
+            </div>
+        </div>
+
+        <!-- الرسوم البيانية (Waveform & Score History) -->
+        <div class="charts-container">
+            <div class="chart-box">
+                <label>موجة الصوت (Waveform)</label>
+                <canvas id="waveformCanvas"></canvas>
+            </div>
+            <div class="chart-box">
+                <label>تاريخ الشذوذ (Score History)</label>
+                <canvas id="scoreCanvas"></canvas>
+            </div>
+        </div>
+
+        <!-- أزرار التحكم -->
+        <div class="controls">
+            <button id="startBtn" class="btn primary">1. تشغيل الميكروفون</button>
+            <button id="calibrateBtn" class="btn secondary" disabled>2. تسجيل الصوت السليم (5 ثوانٍ)</button>
+            <button id="stopBtn" class="btn danger" disabled>إيقاف</button>
+        </div>
+
+        <!-- سجل الأعطال -->
+        <div class="logs-box">
+            <h3>سجل التنبيهات (Event Log)</h3>
+            <ul id="eventLogs">
+                <li>في انتظار البدء...</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
